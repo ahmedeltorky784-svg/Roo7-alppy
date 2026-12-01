@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1/12/2026 ❤️ إليكِ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #520d14 0%, #240508 58%, #110204 100%);
+    font-family: 'Cairo', sans-serif;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  .sound-pill {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 50;
+    background: rgba(35, 6, 10, 0.88);
+    border: 1px solid rgba(255, 160, 170, 0.3);
+    color: #ffe4e8;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+  .card-box {
+    width: 100%;
+    max-width: 430px;
+    background: linear-gradient(180deg, rgba(66, 11, 17, 0.94) 0%, rgba(33, 5, 8, 0.98) 100%);
+    border: 1px solid rgba(255, 140, 152, 0.2);
+    border-radius: 26px;
+    padding: 32px 22px 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.68);
+    text-align: center;
+  }
+  .date-badge {
+    display: inline-block;
+    background: rgba(255, 115, 130, 0.16);
+    border: 1px solid rgba(255, 145, 158, 0.32);
+    color: #ffd6db;
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .title-main {
+    font-family: 'Amiri', serif;
+    font-size: 31px;
+    color: #fff4f5;
+    margin-bottom: 22px;
+  }
+  .lock-square {
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 26px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #c21f2e 0%, #6d0b14 100%);
+    transform: rotate(-7deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.5);
+  }
+  .lock-square span {
+    font-size: 56px;
+    transform: rotate(7deg);
+  }
+  .input-pill {
+    background: rgba(22, 3, 5, 0.82);
+    border: 1.5px solid rgba(255, 150, 160, 0.28);
+    border-radius: 999px;
+    padding: 7px 16px 7px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .arrow-btn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #cf2334 0%, #860d18 100%);
+    color: #fff;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .pass-field {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .pass-field::placeholder { color: rgba(255,220,225,0.45); }
+  .eye-btn {
+    margin-top: 13px;
+    background: rgba(26, 4, 7, 0.72);
+    border: 1px solid rgba(255, 155, 165, 0.24);
+    color: #ffdce0;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .err-msg {
+    min-height: 24px;
+    margin-top: 12px;
+    color: #ff9ca7;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .gift-view {
+    display: none;
+    width: 100%;
+    max-width: 640px;
+    background: linear-gradient(180deg, rgba(66, 11, 17, 0.95) 0%, rgba(28, 4, 7, 0.99) 100%);
+    border: 1px solid rgba(255, 145, 155, 0.22);
+    border-radius: 26px;
+    padding: 32px 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.72);
+    text-align: center;
+    line-height: 1.9;
+  }
+  .gift-view.show { display: block; animation: fadeUp 0.45s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg-box {
+    background: rgba(18, 3, 5, 0.68);
+    border: 1px solid rgba(255, 150, 160, 0.16);
+    border-radius: 20px;
+    padding: 20px 16px;
+    margin: 16px 0 22px;
+    font-size: 17px;
+    color: #fff2f4;
+  }
+  .main-btn {
+    background: linear-gradient(135deg, #d62839 0%, #8f0d19 100%);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 6px;
+  }
+  .notes-panel {
+    display: none;
+    text-align: right;
+    background: rgba(18, 3, 5, 0.75);
+    border: 1px solid rgba(255, 150, 160, 0.2);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 18px;
+  }
+  .notes-panel.show { display: block; }
+  .notes-panel ul { padding-right: 20px; font-size: 15px; color: #ffe5e9; }
+  .notes-panel li { margin-bottom: 8px; }
+  .end-note {
+    display: none;
+    margin-top: 18px;
+    background: rgba(125, 16, 28, 0.35);
+    border: 1px solid rgba(255, 165, 175, 0.32);
+    border-radius: 18px;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .end-note.show { display: block; }
+</style>
+</head>
+<body>
+  <button type="button" class="sound-pill" id="soundPill">🔊 الأغنية شغالة</button>
+
+  <div class="card-box" id="lockCard">
+    <div class="date-badge">1 / 12 / 2026 ❤️</div>
+    <div class="title-main">إلى حبيبتي</div>
+
+    <div class="lock-square">
+      <span>🔒</span>
+    </div>
+
+    <form id="passForm" autocomplete="off">
+      <div class="input-pill">
+        <button type="submit" class="arrow-btn">➜</button>
+        <input type="password" class="pass-field" id="passField" placeholder="اكتبي الباسورد" required />
+      </div>
+    </form>
+
+    <button type="button" class="eye-btn" id="eyeBtn">👁 إظهار كلمة السر</button>
+    <div class="err-msg" id="errMsg"></div>
+  </div>
+
+  <div class="gift-view" id="giftView">
+    <div class="date-badge">1 / 12 / 2026</div>
+    <h2 style="font-size: 24px; color: #ffccd2;">كل سنة وأنتي أحلى حاجة في حياتي ❤️</h2>
+
+    <div class="msg-box">
+      في يوم 1/12/2026 حبيت أعملك حاجة بسيطة تفكرك إنك دايماً في قلبي وفي بالي، ومعاكي كل يوم حلو بيزيد حلاوة. ربنا يخليكي ليا ويديم ضحكتك وحنيتك العمر كله.
+    </div>
+
+    <button type="button" class="main-btn" id="showReasonsBtn">دوسي هنا يا قلبي 💞</button>
+
+    <div class="notes-panel" id="notesPanel">
+      <h3 style="text-align: center; color: #ffb5be; margin-bottom: 12px;">حاجات بحبها فيكي</h3>
+      <ul>
+        <li>ضحكتك اللي بتهون أي تعب</li>
+        <li>طيبة قلبك وحنيتك اللي مفيش زيها</li>
+        <li>وجودك اللي بيحسسني بالأمان والراحة</li>
+        <li>كل لحظة حلوة عشناها وهنعيشها سوا</li>
+      </ul>
+      <div style="text-align: center; margin-top: 14px;">
+        <button type="button" class="main-btn" id="showEndBtn">كلمة أخيرة ليكي</button>
+      </div>
+    </div>
+
+    <div class="end-note" id="endNote">
+      مهما عدّت الأيام، هتفضلي دايماً اختياري الأول وحكايتي الأحلى. بحبك جداً ❤️
+    </div>
+  </div>
+
+  <audio id="bgSong" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+  const SECRET_PASS = "22/4/2012";
+  const bgSong = document.getElementById("bgSong");
+  const soundPill = document.getElementById("soundPill");
+  const lockCard = document.getElementById("lockCard");
+  const giftView = document.getElementById("giftView");
+  const passForm = document.getElementById("passForm");
+  const passField = document.getElementById("passField");
+  const eyeBtn = document.getElementById("eyeBtn");
+  const errMsg = document.getElementById("errMsg");
+  const showReasonsBtn = document.getElementById("showReasonsBtn");
+  const notesPanel = document.getElementById("notesPanel");
+  const showEndBtn = document.getElementById("showEndBtn");
+  const endNote = document.getElementById("endNote");
+
+  let manualMute = false;
+
+  function syncSoundLabel() {
+    if (!bgSong.paused) {
+      soundPill.textContent = "🔊 الأغنية شغالة";
+    } else {
+      soundPill.textContent = "🔇 اضغطي لتشغيل الأغنية";
+    }
+  }
+
+  function tryPlaySong() {
+    if (manualMute) return;
+    bgSong.play().then(syncSoundLabel).catch(syncSoundLabel);
+  }
+
+  window.addEventListener("DOMContentLoaded", tryPlaySong);
+  window.addEventListener("load", tryPlaySong);
+
+  ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+    document.addEventListener(ev, () => {
+      if (bgSong.paused && !manualMute) {
+        tryPlaySong();
+      }
+    }, { passive: true });
+  });
+
+  soundPill.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (bgSong.paused) {
+      manualMute = false;
+      bgSong.play().then(syncSoundLabel).catch(syncSoundLabel);
+    } else {
+      manualMute = true;
+      bgSong.pause();
+      syncSoundLabel();
+    }
+  });
+
+  eyeBtn.addEventListener("click", () => {
+    const isPass = passField.type === "password";
+    passField.type = isPass ? "text" : "password";
+    eyeBtn.textContent = isPass ? "🙈 إخفاء كلمة السر" : "👁 إظهار كلمة السر";
+    tryPlaySong();
+  });
+
+  passForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    tryPlaySong();
+    if (passField.value.trim() === SECRET_PASS) {
+      errMsg.textContent = "";
+      lockCard.style.display = "none";
+      giftView.classList.add("show");
+    } else {
+      errMsg.textContent = "كلمة السر غلط، جربي تاني ❤️";
+    }
+  });
+
+  showReasonsBtn.addEventListener("click", () => {
+    notesPanel.classList.add("show");
+    tryPlaySong();
+  });
+
+  showEndBtn.addEventListener("click", () => {
+    endNote.classList.add("show");
+    endNote.scrollIntoView({ behavior: "smooth", block: "center" });
+    tryPlaySong();
+  });
+</script>
+</body>
+</html>
