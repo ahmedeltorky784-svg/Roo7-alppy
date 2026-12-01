@@ -19,6 +19,7 @@
     overflow-x: hidden;
   }
   .sound-pill {
+    display: none;
     position: fixed;
     top: 14px;
     left: 14px;
@@ -34,6 +35,7 @@
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(0,0,0,0.4);
   }
+  .sound-pill.show { display: inline-block; }
   .card-box {
     width: 100%;
     max-width: 430px;
@@ -259,34 +261,30 @@
   const showEndBtn = document.getElementById("showEndBtn");
   const endNote = document.getElementById("endNote");
 
+  let unlocked = false;
   let manualMute = false;
 
   function syncSoundLabel() {
+    if (!unlocked) return;
     if (!bgSong.paused) {
       soundPill.textContent = "🔊 الأغنية شغالة";
     } else {
-      soundPill.textContent = "🔇 اضغطي لتشغيل الأغنية";
+      soundPill.textContent = "🔇 تشغيل الأغنية";
     }
   }
 
-  function tryPlaySong() {
-    if (manualMute) return;
-    bgSong.play().then(syncSoundLabel).catch(syncSoundLabel);
+  function startSongAfterUnlock() {
+    unlocked = true;
+    soundPill.classList.add("show");
+    if (!manualMute) {
+      bgSong.play().then(syncSoundLabel).catch(syncSoundLabel);
+    } else {
+      syncSoundLabel();
+    }
   }
 
-  window.addEventListener("DOMContentLoaded", tryPlaySong);
-  window.addEventListener("load", tryPlaySong);
-
-  ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
-    document.addEventListener(ev, () => {
-      if (bgSong.paused && !manualMute) {
-        tryPlaySong();
-      }
-    }, { passive: true });
-  });
-
-  soundPill.addEventListener("click", (e) => {
-    e.stopPropagation();
+  soundPill.addEventListener("click", () => {
+    if (!unlocked) return;
     if (bgSong.paused) {
       manualMute = false;
       bgSong.play().then(syncSoundLabel).catch(syncSoundLabel);
@@ -301,16 +299,15 @@
     const isPass = passField.type === "password";
     passField.type = isPass ? "text" : "password";
     eyeBtn.textContent = isPass ? "🙈 إخفاء كلمة السر" : "👁 إظهار كلمة السر";
-    tryPlaySong();
   });
 
   passForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    tryPlaySong();
     if (passField.value.trim() === SECRET_PASS) {
       errMsg.textContent = "";
       lockCard.style.display = "none";
       giftView.classList.add("show");
+      startSongAfterUnlock();
     } else {
       errMsg.textContent = "كلمة السر غلط، جربي تاني ❤️";
     }
@@ -318,13 +315,17 @@
 
   showReasonsBtn.addEventListener("click", () => {
     notesPanel.classList.add("show");
-    tryPlaySong();
+    if (unlocked && !manualMute && bgSong.paused) {
+      bgSong.play().then(syncSoundLabel).catch(syncSoundLabel);
+    }
   });
 
   showEndBtn.addEventListener("click", () => {
     endNote.classList.add("show");
     endNote.scrollIntoView({ behavior: "smooth", block: "center" });
-    tryPlaySong();
+    if (unlocked && !manualMute && bgSong.paused) {
+      bgSong.play().then(syncSoundLabel).catch(syncSoundLabel);
+    }
   });
 </script>
 </body>
